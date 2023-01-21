@@ -1,8 +1,6 @@
 Component
 
 - [afc afcMemo](./afc-afcmemo)
-- [fafc fafcMemo](./fafc-fafcmemo)
-- [pafc pafcMemo](./pafc-pafcmemo)
 
 Lifecycle
 
