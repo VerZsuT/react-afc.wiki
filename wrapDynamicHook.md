@@ -1,5 +1,5 @@
 ```ts
-export function wrapDynamicHook<T extends (...args: any[]) => any>(hook: T)
+export function wrapDynamicHook<T extends (...args: any[]) => any>(hook: T): ((argsGetter: () => Parameters<T>) => () => ReturnType<T>)
 ```
 
 Wraps the original hook. Allows you to use it in `afc` components.
@@ -14,10 +14,10 @@ const dynamicHook = wrapDynamicHook(externalHook)
 
 function Component(props) {
   let dynamicArgument = 5
-  const dynResult = dynamicHook(() => [dynamicArgument])
+  const getDynResult = dynamicHook(() => [dynamicArgument])
 
   return () => (
-    <p>Dynamic value: {dynResult.val}</p>
+    <p>Dynamic value: {getDynResult()}</p>
   )
 }
 
